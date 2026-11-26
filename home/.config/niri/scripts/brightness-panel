@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Compact brightness control for Waybar."""
+from ctypes import CDLL
+from pathlib import Path
+import subprocess
+import sys
+CDLL('libgtk4-layer-shell.so.0')
+import gi
+gi.require_version('Gtk', '4.0')
+gi.require_version('Gdk', '4.0')
+gi.require_version('Gtk4LayerShell', '1.0')
+from gi.repository import Gdk, GLib, Gtk, Gtk4LayerShell
+
+DEVICE = Path('/sys/class/backlight/amdgpu_bl1')
+
+class BrightnessPanel(Gtk.Application):
+    def __init__(self):
+        super().__init__(application_id='org.local.WarmSageBrightness')
+        self.window = None
+        self.syncing = False
+        self.pending = 0
+
+    def do_activate(self):
+        if self.window:
+            self.window.close()
+            return
+        provider = Gtk.CssProvider()
+        provider.load_from_path(str(Path.home() / '.config/niri/brightness.css'))
+        Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+        self.window = Gtk.ApplicationWindow(application=self, title='Brightness')
+        self.window.set_default_size(300, -1)
+        self.window.set_resizable(False)
+        self.window.add_css_class('brightness-window')
+        Gtk4LayerShell.init_for_window(self.window)
+        Gtk4LayerShell.set_namespace(self.window, 'warm-sage-brightness')
+        Gtk4LayerShell.set_layer(self.window, Gtk4LayerShell.Layer.OVERLAY)
+        Gtk4LayerShell.set_exclusive_zone(self.window, -1)
+        for edge, margin in ((Gtk4LayerShell.Edge.TOP, 54), (Gtk4LayerShell.Edge.RIGHT, 18)):
+            Gtk4LayerShell.set_anchor(self.window, edge, True)
+            Gtk4LayerShell.set_margin(self.window, edge, margin)
+        Gtk4LayerShell.set_keyboard_mode(self.window, Gtk4LayerShell.KeyboardMode.ON_DEMAND)
+        keys = Gtk.EventControllerKey()
+        keys.connect('key-pressed', self.key_pressed)
+        self.window.add_controller(keys)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        box.add_css_class('brightness-panel')
+        self.window.set_child(box)
+        header = Gtk.Box(spacing=12)
+        title = Gtk.Label(label='Brightness', xalign=0)
+        title.add_css_class('title')
+        title.set_hexpand(True)
+        header.append(title)
+        self.value = Gtk.Label()
+        header.append(self.value)
+        close = Gtk.Button.new_from_icon_name('window-close-symbolic')
+        close.set_tooltip_text('Close · Escape')
+        close.connect('clicked', lambda _: self.window.close())
+        header.append(close)
+        box.append(header)
+        self.scale = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, 1, 100, 1)
+        self.scale.set_draw_value(False)
+        self.scale.set_hexpand(True)
+        self.scale.set_tooltip_text('Display brightness')
+        self.scale.connect('value-changed', self.changed)
+        box.append(self.scale)
+        presets = Gtk.Box(spacing=8)
+        for percent in (10, 25, 50, 75, 100):
+            button = Gtk.Button(label=f'{percent}%')
+            button.set_hexpand(True)
+            button.connect('clicked', lambda _, p=percent: self.scale.set_value(p))
+            presets.append(button)
+        box.append(presets)
+        self.error = Gtk.Label(xalign=0, wrap=True)
+        self.error.add_css_class('muted')
+        box.append(self.error)
+        self.refresh()
+        GLib.timeout_add(500, self.refresh)
+        self.window.present()
+
+    def refresh(self):
+        if self.pending:
+            return True
+        try:
+            current = int((DEVICE / 'brightness').read_text())
+            maximum = int((DEVICE / 'max_brightness').read_text())
+            percent = max(1, round(current * 100 / maximum))
+            self.syncing = True
+            self.scale.set_value(percent)
+            self.value.set_label(f'{percent}%')
+            self.syncing = False
+        except (OSError, ValueError, ZeroDivisionError):
+            self.error.set_label('Unable to read display brightness')
+            self.scale.set_sensitive(False)
+        return True
+
+    def changed(self, scale):
+        if self.syncing:
+            return
+        self.value.set_label(f'{round(scale.get_value())}%')
+        if self.pending:
+            GLib.source_remove(self.pending)
+        self.pending = GLib.timeout_add(80, self.apply)
+
+    def apply(self):
+        self.pending = 0
+        try:
+            subprocess.run(['brightnessctl', '--device=amdgpu_bl1', '--min-value=1', 'set', f'{round(self.scale.get_value())}%'], check=True, capture_output=True, timeout=2)
+            self.error.set_label('')
+        except (OSError, subprocess.SubprocessError):
+            self.error.set_label('Unable to change display brightness')
+        return False
+
+    def key_pressed(self, controller, keyval, keycode, state):
+        if keyval == Gdk.KEY_Escape:
+            self.window.close()
+            return True
+        return False
+
+if __name__ == '__main__':
+    sys.exit(BrightnessPanel().run(sys.argv))

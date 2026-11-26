@@ -1,0 +1,158 @@
+// Warm Sage — matches Niri, Noctalia and Alacritty.
+// Palette: ~/.config/noctalia/palettes/WarmSage.json
+// Sage marks focus; moss marks selections; teal marks pane/tab modes.
+// Active ribbons use dark text for contrast against their sage fill.
+themes {
+    warm-sage {
+        text_unselected {
+            base "#e8dfd1"
+            background "#352e29"
+            emphasis_0 "#b7c99a"
+            emphasis_1 "#d4b477"
+            emphasis_2 "#91a7b0"
+            emphasis_3 "#b49aaa"
+        }
+        text_selected {
+            base "#e8dfd1"
+            background "#3f4938"
+            emphasis_0 "#b7c99a"
+            emphasis_1 "#d4b477"
+            emphasis_2 "#b1c6cc"
+            emphasis_3 "#ceb2c1"
+        }
+        ribbon_unselected {
+            base "#b2a496"
+            background "#403831"
+            emphasis_0 "#b7c99a"
+            emphasis_1 "#d4b477"
+            emphasis_2 "#91a7b0"
+            emphasis_3 "#edaa9b"
+        }
+        ribbon_selected {
+            base "#352e29"
+            background "#b7c99a"
+            emphasis_0 "#3f4938"
+            emphasis_1 "#352e29"
+            emphasis_2 "#403831"
+            emphasis_3 "#6d3029"
+        }
+        ribbon_hover {
+            base "#e8dfd1"
+            background "#3f4938"
+            emphasis_0 "#b7c99a"
+            emphasis_1 "#d4b477"
+            emphasis_2 "#b1c6cc"
+            emphasis_3 "#edaa9b"
+        }
+        table_title {
+            base "#b7c99a"
+            background "#352e29"
+            emphasis_0 "#d4b477"
+            emphasis_1 "#85c5b8"
+            emphasis_2 "#91a7b0"
+            emphasis_3 "#b49aaa"
+        }
+        table_cell_unselected {
+            base "#e8dfd1"
+            background "#352e29"
+            emphasis_0 "#b7c99a"
+            emphasis_1 "#d4b477"
+            emphasis_2 "#91a7b0"
+            emphasis_3 "#b49aaa"
+        }
+        table_cell_selected {
+            base "#e8dfd1"
+            background "#3f4938"
+            emphasis_0 "#b7c99a"
+            emphasis_1 "#d4b477"
+            emphasis_2 "#b1c6cc"
+            emphasis_3 "#ceb2c1"
+        }
+        list_unselected {
+            base "#e8dfd1"
+            background "#352e29"
+            emphasis_0 "#b7c99a"
+            emphasis_1 "#d4b477"
+            emphasis_2 "#91a7b0"
+            emphasis_3 "#b49aaa"
+        }
+        list_selected {
+            base "#e8dfd1"
+            background "#3f4938"
+            emphasis_0 "#b7c99a"
+            emphasis_1 "#d4b477"
+            emphasis_2 "#b1c6cc"
+            emphasis_3 "#ceb2c1"
+        }
+        frame_unselected {
+            base "#65594e"
+            background "#352e29"
+            emphasis_0 "#b2a496"
+            emphasis_1 "#d4b477"
+            emphasis_2 "#91a7b0"
+            emphasis_3 "#d98478"
+        }
+        frame_selected {
+            base "#b7c99a"
+            background "#352e29"
+            emphasis_0 "#e8dfd1"
+            emphasis_1 "#d4b477"
+            emphasis_2 "#91a7b0"
+            emphasis_3 "#d98478"
+        }
+        frame_highlight {
+            base "#85c5b8"
+            background "#352e29"
+            emphasis_0 "#b7c99a"
+            emphasis_1 "#d4b477"
+            emphasis_2 "#91a7b0"
+            emphasis_3 "#d98478"
+        }
+        exit_code_success {
+            base "#b7c99a"
+            background "#352e29"
+            emphasis_0 "#e8dfd1"
+            emphasis_1 "#d4b477"
+            emphasis_2 "#91a7b0"
+            emphasis_3 "#b49aaa"
+        }
+        exit_code_error {
+            base "#d98478"
+            background "#352e29"
+            emphasis_0 "#d4b477"
+            emphasis_1 "#e8dfd1"
+            emphasis_2 "#91a7b0"
+            emphasis_3 "#b49aaa"
+        }
+        multiplayer_user_colors {
+            player_1 "#b7c99a"
+            player_2 "#91a7b0"
+            player_3 "#d4b477"
+            player_4 "#b49aaa"
+            player_5 "#85c5b8"
+            player_6 "#d98478"
+            player_7 "#cbd5b6"
+            player_8 "#b1c6cc"
+            player_9 "#e8cd9b"
+            player_10 "#ceb2c1"
+        }
+        terminal_colors {
+            black "#403831"
+            red "#d98478"
+            green "#b7c99a"
+            yellow "#d4b477"
+            blue "#91a7b0"
+            magenta "#b49aaa"
+            cyan "#93a58c"
+            white "#d6cbbb"
+            bright_black "#807366"
+            bright_red "#edaa9b"
+            bright_green "#cbd5b6"
+            bright_yellow "#e8cd9b"
+            bright_blue "#b1c6cc"
+            bright_magenta "#ceb2c1"
+            bright_cyan "#bfccb4"
+            bright_white "#f3e9db"
+        }
+    }
+}

@@ -1,0 +1,296 @@
+# Warm Sage desktop, configured for Niri and Noctalia 5.4.1.
+# GUI changes are saved separately in ~/.local/state/noctalia/settings.toml.
+[theme]
+mode = "dark"
+source = "custom"
+custom_palette = "WarmSage"
+
+[theme.templates]
+enable_builtin_templates = false
+enable_community_templates = false
+
+[shell]
+font_family = "Adwaita Sans"
+setup_wizard_enabled = false
+polkit_agent = true
+clipboard_history_max_entries = 250
+time_format = "{:%H:%M}"
+date_format = "%A, %d %B %Y"
+
+[shell.panel]
+transparency_mode = "soft"
+control_center_placement = "floating"
+control_center_position = "top_right"
+session_placement = "floating"
+session_position = "center"
+
+[bar]
+order = ["default"]
+
+[bar.default]
+enabled = true
+position = "top"
+thickness = 36
+margin_edge = 8
+margin_ends = 10
+padding = 0
+background_opacity = 0.0
+shadow = false
+concave_edge_corners = false
+widget_spacing = 6
+font_scale = 0.928571
+font_weight = 400
+capsule_thickness = 1.0
+start = ["group:work"]
+center = ["group:time"]
+end = ["group:system"]
+
+[bar.default.dead_zone]
+click_through = true
+
+[[bar.default.capsule_group]]
+id = "work"
+members = ["launcher", "workspaces", "active_window", "media"]
+fill = "surface"
+padding = 18.0
+opacity = 0.90
+radius = 12.0
+border = "outline_variant"
+border_width = 1.0
+widget_spacing = 12
+enabled = true
+
+[[bar.default.capsule_group]]
+id = "time"
+members = ["clock", "clock_separator", "weather"]
+fill = "surface"
+padding = 12.0
+opacity = 0.90
+radius = 12.0
+border = "outline_variant"
+border_width = 1.0
+widget_spacing = 10
+enabled = true
+
+[[bar.default.capsule_group]]
+id = "system"
+members = ["tray", "caffeine", "notifications", "network", "bluetooth", "brightness", "volume", "battery", "lock", "session"]
+fill = "surface"
+padding = 18.0
+opacity = 0.90
+radius = 12.0
+border = "outline_variant"
+border_width = 1.0
+widget_spacing = 17
+enabled = true
+
+[widget.launcher]
+glyph = "circle-dot"
+color = "primary"
+scale = 1.0625
+
+[widget.launcher.actions]
+right = "panel-toggle control-center"
+
+[widget.clock]
+format = "{:%a %d %b  ·  %H:%M}"
+timezone = "Europe/Rome"
+font_weight = 600
+
+[widget.clock.actions]
+left = "panel-toggle control-center calendar"
+right = "panel-toggle control-center"
+
+[widget.weather]
+show_condition = false
+show_temperature = true
+color = "primary"
+font_weight = 600
+max_length = 70.0
+
+[widget.clock_separator]
+type = "text"
+text = "│"
+color = "outline_variant"
+interactive = false
+show_tooltip = false
+
+[widget.workspaces]
+style = "regular"
+label_source = "id"
+show_labels = true
+active_pill_size = 1.4
+inactive_pill_size = 1.3
+capsule_radius = 4.0
+scale = 1.6
+font_scale = 0.8
+font_weight = 500
+focused_color = "#5f6958"
+occupied_color = "#352e2900"
+empty_color = "#352e2900"
+urgent_color = "#c09086"
+
+[widget.active_window]
+max_length = 100.0
+min_length = 0.0
+display = "text_only"
+color = "on_surface_variant"
+font_scale = 0.923077
+
+[widget.media]
+max_length = 160.0
+min_length = 0.0
+hide_album_art = true
+hide_artist = true
+hide_when_no_media = true
+hide_when_idle = true
+color = "primary"
+font_scale = 0.923077
+
+[widget.media.actions]
+left = "media toggle"
+right = "media next"
+middle = "media previous"
+
+[widget.tray]
+icon_color = "primary"
+
+[widget.network]
+show_label = false
+show_vpn_label = false
+color = "primary"
+
+[widget.network.actions]
+right = "panel-toggle control-center bluetooth"
+
+[widget.bluetooth]
+show_label = false
+hide_when_adapter_off = false
+hide_when_no_connected_device = false
+color = "primary"
+
+[widget.notifications]
+color = "#d8c8b8"
+
+[widget.notifications.actions]
+left = "panel-toggle control-center notifications"
+right = "notification-dnd-toggle"
+middle = "notification-clear-active"
+
+[widget.caffeine]
+color = "on_surface_variant"
+
+[widget.brightness]
+color = "#d8c8b8"
+
+[widget.brightness.actions]
+left = "panel-toggle control-center monitor"
+scroll_up = "brightness-up eDP-1 5"
+scroll_down = "brightness-down eDP-1 5"
+
+[widget.volume]
+color = "#d8c8b8"
+mute_color = "on_surface_variant"
+
+[widget.volume.actions]
+left = "panel-toggle control-center audio"
+right = "volume-mute"
+scroll_up = "volume-up 5"
+scroll_down = "volume-down 5"
+
+[widget.battery]
+display_mode = "glyph"
+device = "BAT1"
+show_label = true
+label_content = "percent"
+color = "#d8c8b8"
+warning_color = "#d4b477"
+
+[widget.lock]
+type = "custom_button"
+glyph = "lock-filled"
+tooltip = "Lock · Super+Alt+L"
+color = "#d8c8b8"
+
+[widget.lock.actions]
+left = "session lock"
+
+[widget.session]
+color = "#d8c8b8"
+
+[widget.session.actions]
+right = "settings-toggle"
+
+[control_center]
+sidebar = "full"
+width = 700
+
+[location]
+auto_locate = false
+latitude = 41.89193
+longitude = 12.51133
+
+[weather]
+enabled = true
+unit = "metric"
+refresh_minutes = 10
+effects = false
+
+[wallpaper]
+enabled = true
+directory = "@NIRI_HOME@/Pictures/wallpapers"
+fill_color = "#29231f"
+transition = ["fade"]
+transition_duration = 600
+
+[wallpaper.default]
+path = "@NIRI_HOME@/Pictures/wallpapers/sage-japanese-wallpaper-fullhd.png"
+
+[wallpaper.automation]
+enabled = true
+interval_seconds = 1800
+order = "random"
+
+[notification]
+enable_daemon = true
+position = "top_right"
+background_opacity = 0.94
+follow_focused_output = true
+max_visible = 5
+offset_y = 54
+keep_dismissed_in_history = true
+
+[osd]
+enabled = true
+background_opacity = 0.94
+follow_focused_output = true
+position = "top_center"
+offset_y = 54
+
+[brightness]
+minimum_brightness = 0.01
+
+[battery]
+warning_threshold = 20
+
+[idle.behavior.lock]
+enabled = true
+timeout = 600
+action = "lock"
+
+[idle.behavior.screen-off]
+enabled = true
+timeout = 900
+action = "screen_off"
+
+[lockscreen]
+enabled = true
+lock_before_suspend = true
+transition = ["fade"]
+transition_duration = 300
+
+[system.monitor]
+enabled = true
+
+[dock]
+enabled = false

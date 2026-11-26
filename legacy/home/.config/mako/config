@@ -1,0 +1,24 @@
+# Warm Sage: shared desktop palette; see ~/.config/niri/README.md.
+font=Adwaita Sans 11
+background-color=#352e29f5
+text-color=#e8dfd1
+border-color=#b7c99a
+border-size=2
+border-radius=10
+padding=14
+margin=10
+outer-margin=54,10,10
+width=340
+height=160
+max-icon-size=40
+default-timeout=6000
+max-visible=3
+anchor=top-right
+layer=overlay
+
+[urgency=critical]
+border-color=#d98478
+default-timeout=0
+
+[mode=do-not-disturb]
+invisible=1

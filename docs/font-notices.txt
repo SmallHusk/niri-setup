@@ -1,0 +1,7 @@
+MesloLGS NF fonts copied unmodified from ~/.local/share/fonts.
+Embedded copyright notice in the Regular face:
+Copyright © 2009 Apple Inc. Copyright © 2006 by Tavmjong Bah.
+Copyright © 2003 by Bitstream, Inc. All Rights Reserved.
+Menlo is a Trademark of Apple Inc.
+Font family: MesloLGS NF. Designer: Jim Lyles.
+Adwaita Sans/Mono and Font Awesome are installed through Fedora packages.

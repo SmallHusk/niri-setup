@@ -1,0 +1,53 @@
+id = "lorenzo/stock-ticker"
+name = "Stock Ticker"
+version = "1.0.0"
+plugin_api = 24
+author = "lorenzo"
+license = "MIT"
+icon = "chart-line"
+description = "A Control Center stock watchlist using public Yahoo Finance quotes, with no API key."
+tags = ["finance", "stocks"]
+
+[[setting]]
+key = "symbols"
+type = "string"
+label_key = "settings.symbols.label"
+description_key = "settings.symbols.description"
+default = "^GSPC,000001.SS,^N225,^HSI,^NSEI,^GSPTSE,^FTSE,^FCHI,^GDAXI,^SSMI,^TWII,^KS11,^AXJO,^TASI.SR,^AEX,FTSEMIB.MI,^BVSP,^IBEX"
+
+[[setting]]
+key = "refresh_seconds"
+type = "int"
+label_key = "settings.refresh.label"
+default = 300
+min = 60
+max = 3600
+
+[[setting]]
+key = "rotate_seconds"
+type = "int"
+label_key = "settings.rotate.label"
+default = 8
+min = 3
+max = 60
+
+[[service]]
+id = "quotes"
+entry = "service.luau"
+
+[[widget]]
+id = "ticker"
+entry = "widget.luau"
+
+[[shortcut]]
+id = "markets"
+entry = "shortcut.luau"
+
+[[panel]]
+id = "watchlist"
+entry = "panel.luau"
+width = 480
+height = 620
+placement = "floating"
+position = "top_right"
+

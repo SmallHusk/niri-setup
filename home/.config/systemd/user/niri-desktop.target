@@ -1,0 +1,9 @@
+[Unit]
+Description=Niri desktop with Noctalia and screenshot annotation
+PartOf=niri.service
+BindsTo=niri.service
+After=niri.service graphical-session.target
+Wants=niri-noctalia.service niri-satty.service
+
+[Install]
+WantedBy=niri.service

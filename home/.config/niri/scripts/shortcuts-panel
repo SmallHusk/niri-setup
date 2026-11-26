@@ -1,0 +1,268 @@
+#!/usr/bin/env python3
+"""Four-column shortcut overlay, using the current config's one-line binds."""
+from ctypes import CDLL
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+CDLL('libgtk4-layer-shell.so.0')
+import gi
+gi.require_version('Gtk', '4.0')
+gi.require_version('Gdk', '4.0')
+gi.require_version('Gtk4LayerShell', '1.0')
+from gi.repository import Gdk, GLib, Gtk, Gtk4LayerShell, Pango
+
+CONFIG = Path.home() / '.config/niri'
+BOLT = '\uf0e7'
+FEDORA = '\uf30a'
+IMPORTANT = {
+    'quit': 'Exit Niri',
+    'close-window': 'Close focused window',
+    'focus-column-left': 'Focus column to the left',
+    'focus-column-right': 'Focus column to the right',
+    'move-column-left': 'Move column left',
+    'move-column-right': 'Move column right',
+    'focus-workspace-down': 'Next workspace',
+    'focus-workspace-up': 'Previous workspace',
+    'move-column-to-workspace-down': 'Move column to next workspace',
+    'move-column-to-workspace-up': 'Move column to previous workspace',
+    'switch-preset-column-width': 'Cycle column widths',
+    'maximize-column': 'Maximize column',
+    'consume-or-expel-window-left': 'Move window into/out of left column',
+    'consume-or-expel-window-right': 'Move window into/out of right column',
+    'toggle-window-floating': 'Toggle floating window',
+    'switch-focus-between-floating-and-tiling': 'Focus floating/tiling windows',
+    'toggle-overview': 'Open overview',
+    'screenshot': 'Take a screenshot',
+}
+
+# Additional actions get their own column, leaving the original three intact.
+NAVIGATION_GROUPS = (
+    (('focus-window-up', 'focus-window-down'), 'Focus stacked window up/down'),
+    (('move-window-up', 'move-window-down'), 'Move stacked window up/down'),
+    (('focus-column-first', 'focus-column-last'), 'Focus first/last column'),
+    (('move-column-to-first', 'move-column-to-last'), 'Move column to first/last'),
+    (('focus-monitor-left', 'focus-monitor-up', 'focus-monitor-down', 'focus-monitor-right'),
+     'Focus monitor in direction'),
+    (('move-workspace-to-monitor-left', 'move-workspace-to-monitor-up',
+      'move-workspace-to-monitor-down', 'move-workspace-to-monitor-right'),
+     'Move workspace to monitor'),
+    (('move-workspace-up', 'move-workspace-down'), 'Reorder workspace up/down'),
+    (('focus-workspace',), None),
+    (('move-column-to-workspace',), None),
+    (('consume-window-into-column',), None),
+    (('expel-window-from-column',), None),
+    (('switch-preset-column-width-back',), None),
+    (('switch-preset-window-height',), None),
+    (('reset-window-height',), None),
+    (('fullscreen-window',), None),
+    (('maximize-window-to-edges',), None),
+    (('expand-column-to-available-width',), None),
+    (('center-column',), None),
+    (('center-visible-columns',), None),
+    (('toggle-column-tabbed-display',), None),
+)
+NAVIGATION_ACTIONS = {action for actions, _ in NAVIGATION_GROUPS for action in actions}
+
+
+def shortcut_entries():
+    # Match the existing single-line KDL binds; comments never become entries.
+    pattern = re.compile(r'^\s*([\w+]+)\s+([^{}]*)\{\s*(.*?)\s*;\s*\}\s*$')
+    actions = {}
+    for line in (CONFIG / 'config.kdl').read_text().splitlines():
+        match = pattern.match(line)
+        if not match:
+            continue
+        key, properties, command = match.groups()
+        action = command.split()[0]
+        title = re.search(r'hotkey-overlay-title=("(?:[^"\\]|\\.)*"|null)', properties)
+        custom = json.loads(title[1]) if title else None
+        if action not in IMPORTANT and not title and not (
+                action in ('spawn', 'spawn-sh') and key.startswith(('Mod+', 'Super+'))):
+            continue
+        entry = actions.setdefault(command, {'key': key, 'action': action,
+                                              'title': IMPORTANT.get(action, command),
+                                              'custom': False, 'hidden': False})
+        if title and custom is None:
+            entry['hidden'] = True
+        elif title and not entry['custom']:
+            entry.update(key=key, title=custom, custom=True)
+    visible = [entry for entry in actions.values() if entry['custom'] or not entry['hidden']]
+    visible.sort(key=lambda entry: shortcut_group(entry['key']))
+    return visible
+
+
+def shortcuts():
+    return [(pretty_key(entry['key']), entry['title']) for entry in shortcut_entries()]
+
+
+def shortcut_columns():
+    entries = shortcut_entries()
+    primary = [(pretty_key(entry['key']), entry['title']) for entry in entries
+               if entry['action'] not in NAVIGATION_ACTIONS]
+    per_column = (len(primary) + 2) // 3
+    columns = [primary[index * per_column:(index + 1) * per_column] for index in range(3)]
+    navigation = []
+    for actions, title in NAVIGATION_GROUPS:
+        group = [entry for action in actions for entry in entries if entry['action'] == action]
+        if not group:
+            continue
+        if actions[0] in ('focus-workspace', 'move-column-to-workspace'):
+            # Only abbreviate a complete, unchanged 1–9 binding family.
+            by_key = {entry['key']: entry for entry in group}
+            prefix = 'Mod' if actions[0] == 'focus-workspace' else 'Mod+Ctrl'
+            expected = [f'{prefix}+{number}' for number in range(1, 10)]
+            if set(by_key) == set(expected):
+                description = ('Focus workspace 1–9' if actions[0] == 'focus-workspace'
+                               else 'Move column to workspace 1–9')
+                navigation.append((pretty_key(f'{prefix}+1…9'), description))
+                continue
+        prefixes = {entry['key'].rsplit('+', 1)[0] for entry in group}
+        if title and len(group) == len(actions) and len(prefixes) == 1:
+            keys = '/'.join(entry['key'].rsplit('+', 1)[1] for entry in group)
+            navigation.append((pretty_key(f'{prefixes.pop()}+{keys}'), title))
+        else:
+            navigation.extend((pretty_key(entry['key']), entry['title']) for entry in group)
+    columns.append(navigation)
+    return columns
+
+
+def shortcut_group(key):
+    modifiers = set(key.split('+')[:-1])
+    if not modifiers.intersection({'Mod', 'Super', 'Hyper'}):
+        return 4
+    modifiers.discard('Mod')
+    modifiers.discard('Super')
+    if 'Hyper' in modifiers:
+        modifiers.remove('Hyper')
+        modifiers.add('Shift')
+    if not modifiers:
+        return 0
+    if modifiers == {'Shift'}:
+        return 1
+    if 'Alt' in modifiers:
+        return 2
+    if 'Ctrl' in modifiers:
+        return 3
+    return 4
+
+
+def pretty_key(key):
+    names = {'Mod': FEDORA, 'Super': FEDORA, 'Hyper': BOLT, 'Copilot': BOLT,
+             'Return': 'Enter', 'Left': '←', 'Right': '→',
+             'Up': '↑', 'Down': '↓', 'Page_Down': 'PgDn', 'Page_Up': 'PgUp',
+             'Minus': '−', 'Plus': '+'}
+    parts = ['/'.join(names.get(item, item) for item in part.split('/'))
+             for part in key.split('+')]
+    # Holding Hyper emits Super+Shift on this keyboard.
+    if FEDORA in parts[:-1] and 'Shift' in parts[:-1]:
+        parts[parts.index(FEDORA)] = BOLT
+        parts.remove('Shift')
+    return ' + '.join(parts)
+
+
+class ShortcutsPanel(Gtk.Application):
+    def __init__(self):
+        super().__init__(application_id='org.local.WarmSageShortcuts')
+        self.window = None
+
+    def do_activate(self):
+        if self.window:
+            # Let the remote launch finish registering before releasing D-Bus.
+            GLib.timeout_add(100, self.dismiss)
+            return
+        provider = Gtk.CssProvider()
+        provider.load_from_path(str(CONFIG / 'shortcuts.css'))
+        display = Gdk.Display.get_default()
+        Gtk.StyleContext.add_provider_for_display(display, provider,
+                                                 Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+        self.window = Gtk.ApplicationWindow(application=self, title='Keyboard Shortcuts')
+        self.window.add_css_class('shortcuts-window')
+        self.window.set_resizable(False)
+        Gtk4LayerShell.init_for_window(self.window)
+        Gtk4LayerShell.set_namespace(self.window, 'warm-sage-shortcuts')
+        Gtk4LayerShell.set_layer(self.window, Gtk4LayerShell.Layer.OVERLAY)
+        Gtk4LayerShell.set_exclusive_zone(self.window, -1)
+        Gtk4LayerShell.set_keyboard_mode(self.window, Gtk4LayerShell.KeyboardMode.ON_DEMAND)
+        monitors = display.get_monitors()
+        monitor = monitors.get_item(0)
+        try:
+            result = subprocess.run(['niri', 'msg', '-j', 'focused-output'],
+                                    capture_output=True, text=True, check=True, timeout=2)
+            output = json.loads(result.stdout)
+            for index in range(monitors.get_n_items()):
+                candidate = monitors.get_item(index)
+                if candidate.get_connector() == output['name']:
+                    monitor = candidate
+                    break
+        except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError):
+            pass
+        Gtk4LayerShell.set_monitor(self.window, monitor)
+        geometry = monitor.get_geometry()
+        self.window.set_default_size(min(1640, geometry.width - 64), -1)
+
+        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=20)
+        content.add_css_class('shortcuts-panel')
+        self.window.set_child(content)
+        header = Gtk.Box(spacing=8)
+        title = Gtk.Label(label='Keyboard Shortcuts', xalign=0, hexpand=True)
+        title.add_css_class('title')
+        header.append(title)
+        close = Gtk.Button.new_from_icon_name('window-close-symbolic')
+        close.set_tooltip_text('Close · Escape')
+        close.connect('clicked', lambda button: self.window.close())
+        header.append(close)
+        content.append(header)
+
+        columns = Gtk.Box(spacing=18, homogeneous=True)
+        for index, entries in enumerate(shortcut_columns()):
+            column = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0, hexpand=False)
+            heading = Gtk.Label(label='Navigation & layout' if index == 3 else
+                                ('Everyday', 'Hyper & windows', 'Alt & Ctrl')[index], xalign=0)
+            heading.add_css_class('column-title')
+            column.append(heading)
+            for key, description in entries:
+                row = Gtk.Box(spacing=2)
+                row.add_css_class('shortcut-row')
+                key_label = Gtk.Label(label=key, xalign=0, valign=Gtk.Align.START, wrap=True)
+                key_label.set_wrap_mode(Pango.WrapMode.WORD_CHAR)
+                key_label.set_max_width_chars(19)
+                key_label.add_css_class('key')
+                row.append(key_label)
+                label = Gtk.Label(label=description, xalign=0, wrap=True, hexpand=True)
+                label.set_wrap_mode(Pango.WrapMode.WORD_CHAR)
+                label.set_max_width_chars(24)
+                row.append(label)
+                column.append(row)
+            columns.append(column)
+        scroll = Gtk.ScrolledWindow()
+        scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        scroll.set_propagate_natural_height(True)
+        scroll.set_max_content_height(max(200, geometry.height - 220))
+        scroll.set_child(columns)
+        content.append(scroll)
+        keys = Gtk.EventControllerKey()
+        keys.connect('key-pressed', self.key_pressed)
+        self.window.add_controller(keys)
+        self.window.present()
+
+    def key_pressed(self, controller, keyval, keycode, state):
+        if keyval == Gdk.KEY_Escape:
+            self.window.close()
+            return True
+        return False
+
+    def dismiss(self):
+        self.window.close()
+        return False
+
+
+if __name__ == '__main__':
+    if '--columns' in sys.argv:
+        print(json.dumps(shortcut_columns(), indent=2, ensure_ascii=False))
+    elif '--list' in sys.argv:
+        print(json.dumps(shortcuts(), indent=2, ensure_ascii=False))
+    else:
+        sys.exit(ShortcutsPanel().run(sys.argv))

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Satty Clipboard
+Comment=Annotate the image currently in the clipboard
+Exec=sh -c "exec \"\\$HOME/.config/niri/scripts/satty-helper\" clipboard"
+Icon=satty
+Terminal=false
+Categories=Graphics;
+Keywords=Screenshot;Annotate;Clipboard;Image;

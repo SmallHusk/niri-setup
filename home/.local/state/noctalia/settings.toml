@@ -1,0 +1,227 @@
+config_version = 16
+
+[bar.default]
+center = [ "group:time" ]
+start = [ "group:work", "group:g1" ]
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border = "outline_variant"
+    border_width = 1.0
+    enabled = true
+    fill = "surface"
+    id = "work"
+    members = [ "launcher", "workspaces", "active_window", "media" ]
+    opacity = 0.89999997615814209
+    padding = 18.0
+    radius = 12.0
+    widget_spacing = 12
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border = "outline_variant"
+    border_width = 1.0
+    enabled = true
+    fill = "surface"
+    id = "time"
+    members = [ "clock", "clock_separator", "weather" ]
+    opacity = 0.89999997615814209
+    padding = 12.0
+    radius = 12.0
+    widget_spacing = 10
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border = "outline_variant"
+    border_width = 1.0
+    enabled = true
+    fill = "surface"
+    id = "system"
+    members = [
+        "tray",
+        "caffeine",
+        "notifications",
+        "notes",
+        "markets",
+        "network",
+        "bluetooth",
+        "brightness",
+        "volume",
+        "battery",
+        "lock",
+        "session"
+    ]
+    opacity = 0.89999997615814209
+    padding = 18.0
+    radius = 12.0
+    widget_spacing = 17
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border = "outline_variant"
+    border_width = 1.0
+    enabled = true
+    fill = "surface"
+    id = "g1"
+    members = [ "temp", "ram", "cpu" ]
+    opacity = 0.89999997615814209
+    padding = 7.0
+    radius = 13.0
+    widget_spacing = 10
+
+[[control_center.shortcuts]]
+type = "wifi"
+
+[[control_center.shortcuts]]
+type = "bluetooth"
+
+[[control_center.shortcuts]]
+type = "caffeine"
+
+[[control_center.shortcuts]]
+type = "nightlight"
+
+[[control_center.shortcuts]]
+type = "notification"
+
+[[control_center.shortcuts]]
+type = "lorenzo/stock-ticker:markets"
+
+[dock]
+icon_size = 21
+radius = 18
+radius_top_left = 23
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@DP-2" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1280.0
+    cy = 1258.0
+    output = "DP-2"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 768.0
+    cy = 778.0
+    output = "eDP-1"
+    placement_height = 960.0
+    placement_width = 1536.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[plugin_settings."lorenzo/stock-ticker"]
+symbols = "^GSPC,000001.SS,^N225,^HSI,^NSEI,^GSPTSE,^FTSE,^FCHI,^GDAXI,^SSMI,^TWII,^KS11,^AXJO,^TASI.SR,^AEX,FTSEMIB.MI,^BVSP,^IBEX"
+
+[plugins]
+enabled = [ "noctalia/notes", "lorenzo/stock-ticker" ]
+
+[shell]
+niri_overview_close_on_launch_enabled = true
+niri_overview_type_to_launch_enabled = true
+
+    [shell.panel]
+    transparency_mode = "glass"
+
+[system.monitor]
+cpu_poll_seconds = 10
+gpu_poll_seconds = 10
+memory_poll_seconds = 10
+network_poll_seconds = 10
+
+[theme]
+builtin = "Noctalia"
+community_palette = "Oxocarbon"
+custom_palette = "WarmSage"
+mode = "dark"
+source = "custom"
+wallpaper_scheme = "m3-content"
+
+    [theme.templates]
+    enable_builtin_templates = true
+
+[wallpaper.last]
+path = "@NIRI_HOME@/Pictures/wallpapers/sage-japanese-wallpaper-fullhd.png"
+
+[wallpaper.monitors.DP-2]
+path = "@NIRI_HOME@/Pictures/wallpapers/sage-japanese-wallpaper-fullhd.png"
+
+[wallpaper.monitors.eDP-1]
+path = "@NIRI_HOME@/Pictures/wallpapers/sage-japanese-wallpaper-fullhd.png"
+
+[widget.cpu]
+visualization = "none"
+
+[widget.markets]
+color = "#d8c8b8"
+glyph = "chart-line"
+tooltip = "Markets · Global indexes"
+type = "custom_button"
+
+    [widget.markets.actions]
+    left = "panel-toggle lorenzo/stock-ticker:watchlist"
+    right = "settings-open-plugin lorenzo/stock-ticker"
+
+[widget.notes]
+type = "noctalia/notes:notes"
+
+[widget.ram]
+visualization = "none"
+
+[widget.sysmon]
+visualization = "none"
+
+[widget.temp]
+visualization = "none"

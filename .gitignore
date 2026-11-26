@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+*.bak
+*.backup*
+.DS_Store
+*.enc
+.env
+.env.*
+!*.example
+.venv/
+dist/
+*.tar.gz
+*.zip
+# Never add session contents or personal desktop history.
+home/.local/state/noctalia/clipboard/
+home/.local/state/noctalia/plugins/data/
+home/.local/state/noctalia/recently_used.json
+home/.local/state/noctalia/usage_counts.json
+home/.local/state/noctalia/screen_time.json
+home/.local/state/noctalia/state.toml

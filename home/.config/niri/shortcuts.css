@@ -1,0 +1,39 @@
+window.shortcuts-window { background: transparent; }
+.shortcuts-panel {
+  background: rgba(53, 46, 41, 0.96);
+  color: #e8dfd1;
+  border: 1px solid #65594e;
+  border-radius: 16px;
+  padding: 24px;
+  font-family: "Adwaita Sans", "MesloLGS NF";
+  font-size: 13px;
+}
+.shortcuts-panel label { color: #e8dfd1; }
+.shortcuts-panel .title { font-size: 22px; font-weight: 700; }
+.shortcuts-panel .column-title {
+  color: #b7c99a;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.shortcut-row { padding: 7px 0; }
+.shortcuts-panel .key {
+  background: #403831;
+  color: #b7c99a;
+  border-radius: 5px;
+  padding: 3px 6px;
+  font-family: "MesloLGS NF", monospace;
+  font-size: 12px;
+  font-weight: 600;
+}
+.shortcuts-panel .hint { color: #b2a496; font-size: 11px; }
+.shortcuts-panel button {
+  background: #403831;
+  color: #e8dfd1;
+  border: 1px solid #65594e;
+  border-radius: 8px;
+  box-shadow: none;
+  padding: 6px;
+}
+.shortcuts-panel button:hover { background: #3f4938; border-color: #b7c99a; }
+.shortcuts-panel button:focus-visible { outline: 2px solid #b7c99a; }

@@ -1,0 +1,8 @@
+keybind = super+shift+left=goto_split:left
+keybind = super+shift+down=goto_split:down
+keybind = super+shift+up=goto_split:up
+keybind = super+shift+right=goto_split:right
+keybind = super+shift+h=new_split:left
+keybind = super+shift+j=new_split:up
+keybind = super+shift+k=new_split:down
+keybind = super+shift+l=new_split:right

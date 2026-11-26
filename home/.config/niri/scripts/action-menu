@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+focus_or_launch() {
+    local id
+    id=$(niri msg --json windows | jq -r --arg app "$1" \
+        '[.[] | select(.app_id == $app)] | sort_by(.focus_timestamp.secs, .focus_timestamp.nanos) | last | .id // empty')
+    shift
+    if [[ -n "$id" ]]; then
+        niri msg action focus-window --id "$id"
+    else
+        niri msg action spawn -- "$@"
+    fi
+}
+
+switch_window() {
+    local selection id
+    selection=$(niri msg --json windows | jq -r '
+        sort_by(.focus_timestamp.secs, .focus_timestamp.nanos) | reverse | .[] |
+        "\(.id)\t\(.app_id // "App") — \(.title // "Untitled" | gsub("[\\n\\r\\t]"; " "))"' |
+        fuzzel --dmenu --only-match --no-run-if-empty --with-nth 2 \
+            --prompt 'Windows  ' --lines 12 --width 65) || return 0
+    [[ -n "$selection" ]] || return 0
+    id=${selection%%$'\t'*}
+    niri msg action focus-window --id "$id"
+}
+
+if (( $# )); then
+    choice=$1
+else
+    choice=$(printf '%s\n' \
+    'Launch an app' 'Switch to an open window' 'Terminal' 'Files' 'Browser' \
+    'Workspace overview' 'Clipboard history' 'Notifications' 'Calendar' \
+    'Weather' 'Brightness' 'Battery' 'Screenshot' 'Lock screen' 'Session and power' |
+        fuzzel --dmenu --only-match --prompt 'Actions  ' --lines 15 --width 36) || exit 0
+fi
+
+case "$choice" in
+    'Launch an app') exec noctalia msg panel-toggle launcher ;;
+    'Switch to an open window') switch_window ;;
+    Terminal) focus_or_launch Alacritty alacritty ;;
+    Files) focus_or_launch org.gnome.Nautilus nautilus ;;
+    Browser) focus_or_launch org.mozilla.firefox firefox ;;
+    'Workspace overview') niri msg action toggle-overview ;;
+    'Clipboard history') exec noctalia msg panel-toggle clipboard ;;
+    Notifications) exec noctalia msg panel-toggle control-center notifications ;;
+    Calendar) exec noctalia msg panel-toggle control-center calendar ;;
+    Weather) exec noctalia msg panel-toggle control-center weather ;;
+    Brightness) exec noctalia msg panel-toggle control-center monitor ;;
+    Battery) exec noctalia msg panel-toggle control-center power ;;
+    Screenshot) niri msg action screenshot ;;
+    'Lock screen') exec noctalia msg session lock ;;
+    'Session and power') exec noctalia msg panel-toggle session ;;
+esac

@@ -1,0 +1,2 @@
+// Portable default: let niri detect monitor modes, scaling, and positions.
+// Use nwg-displays, or adapt examples/monitor-original.kdl from the repository.

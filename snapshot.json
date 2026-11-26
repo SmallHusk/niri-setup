@@ -1,0 +1,221 @@
+{
+  "captured_at": "2026-11-26T12:43:53.566786+00:00",
+  "os": "NAME=\"Fedora Linux\"\nVERSION=\"44 (Workstation Edition)\"\nRELEASE_TYPE=stable\nID=fedora\nVERSION_ID=44\nVERSION_CODENAME=\"\"\nPRETTY_NAME=\"Fedora Linux 44 (Workstation Edition)\"\nANSI_COLOR=\"0;38;2;60;110;180\"\nLOGO=fedora-logo-icon\nCPE_NAME=\"cpe:/o:fedoraproject:fedora:44\"\nDEFAULT_HOSTNAME=\"fedora\"\nHOME_URL=\"https://fedoraproject.org/\"\nDOCUMENTATION_URL=\"https://docs.fedoraproject.org/en-US/fedora/f44/\"\nSUPPORT_URL=\"https://ask.fedoraproject.org/\"\nBUG_REPORT_URL=\"https://bugzilla.redhat.com/\"\nREDHAT_BUGZILLA_PRODUCT=\"Fedora\"\nREDHAT_BUGZILLA_PRODUCT_VERSION=44\nREDHAT_SUPPORT_PRODUCT=\"Fedora\"\nREDHAT_SUPPORT_PRODUCT_VERSION=44\nSUPPORT_END=2027-05-19\nVARIANT=\"Workstation Edition\"\nVARIANT_ID=workstation\n",
+  "sources": [
+    {
+      "source": ".config/niri",
+      "destination": "home/.config/niri"
+    },
+    {
+      "source": ".config/noctalia",
+      "destination": "home/.config/noctalia"
+    },
+    {
+      "source": ".config/alacritty",
+      "destination": "home/.config/alacritty"
+    },
+    {
+      "source": ".config/fuzzel",
+      "destination": "home/.config/fuzzel"
+    },
+    {
+      "source": ".config/satty",
+      "destination": "home/.config/satty"
+    },
+    {
+      "source": ".config/nwg-displays",
+      "destination": "home/.config/nwg-displays"
+    },
+    {
+      "source": ".config/zellij",
+      "destination": "home/.config/zellij"
+    },
+    {
+      "source": ".config/btop",
+      "destination": "home/.config/btop"
+    },
+    {
+      "source": ".config/ghostty",
+      "destination": "home/.config/ghostty"
+    },
+    {
+      "source": ".local/share/noctalia/plugins",
+      "destination": "home/.local/share/noctalia/plugins"
+    },
+    {
+      "source": ".local/share/themes/Warm-Sage",
+      "destination": "home/.local/share/themes/Warm-Sage"
+    },
+    {
+      "source": "Pictures/wallpapers",
+      "destination": "home/Pictures/wallpapers"
+    },
+    {
+      "source": ".config/systemd/user/niri-desktop.target",
+      "destination": "home/.config/systemd/user/niri-desktop.target"
+    },
+    {
+      "source": ".config/systemd/user/niri-noctalia.service",
+      "destination": "home/.config/systemd/user/niri-noctalia.service"
+    },
+    {
+      "source": ".config/systemd/user/niri-satty.service",
+      "destination": "home/.config/systemd/user/niri-satty.service"
+    },
+    {
+      "source": ".config/systemd/user/blueman-manager.service.d/theme.conf",
+      "destination": "home/.config/systemd/user/blueman-manager.service.d/theme.conf"
+    },
+    {
+      "source": ".config/autostart/blueman.desktop",
+      "destination": "home/.config/autostart/blueman.desktop"
+    },
+    {
+      "source": ".local/share/applications/blueman-manager.desktop",
+      "destination": "home/.local/share/applications/blueman-manager.desktop"
+    },
+    {
+      "source": ".local/share/applications/niri-satty-clipboard.desktop",
+      "destination": "home/.local/share/applications/niri-satty-clipboard.desktop"
+    },
+    {
+      "source": ".local/share/applications/nwg-displays.desktop",
+      "destination": "home/.local/share/applications/nwg-displays.desktop"
+    },
+    {
+      "source": ".local/share/applications/dev.zellij.Zellij.desktop",
+      "destination": "home/.local/share/applications/dev.zellij.Zellij.desktop"
+    },
+    {
+      "source": ".local/share/icons/hicolor/scalable/apps/nwg-displays.svg",
+      "destination": "home/.local/share/icons/hicolor/scalable/apps/nwg-displays.svg"
+    },
+    {
+      "source": ".local/share/icons/hicolor/128x128/apps/dev.zellij.Zellij.png",
+      "destination": "home/.local/share/icons/hicolor/128x128/apps/dev.zellij.Zellij.png"
+    },
+    {
+      "source": ".local/share/icons/hicolor/256x256/apps/dev.zellij.Zellij.png",
+      "destination": "home/.local/share/icons/hicolor/256x256/apps/dev.zellij.Zellij.png"
+    },
+    {
+      "source": ".local/share/icons/hicolor/512x512/apps/dev.zellij.Zellij.png",
+      "destination": "home/.local/share/icons/hicolor/512x512/apps/dev.zellij.Zellij.png"
+    },
+    {
+      "source": ".local/share/icons/hicolor/scalable/apps/warm-sage-discord.svg",
+      "destination": "home/.local/share/icons/hicolor/scalable/apps/warm-sage-discord.svg"
+    },
+    {
+      "source": ".local/share/icons/hicolor/scalable/apps/warm-sage-slack.svg",
+      "destination": "home/.local/share/icons/hicolor/scalable/apps/warm-sage-slack.svg"
+    },
+    {
+      "source": ".local/share/icons/hicolor/scalable/apps/warm-sage-bluetooth.svg",
+      "destination": "home/.local/share/icons/hicolor/scalable/apps/warm-sage-bluetooth.svg"
+    },
+    {
+      "source": ".local/share/icons/hicolor/scalable/status/blueman-tray-symbolic.svg",
+      "destination": "home/.local/share/icons/hicolor/scalable/status/blueman-tray-symbolic.svg"
+    },
+    {
+      "source": ".local/state/noctalia/settings.toml",
+      "destination": "home/.local/state/noctalia/settings.toml"
+    },
+    {
+      "source": ".local/state/noctalia/community-palettes/Oxocarbon.json",
+      "destination": "home/.local/state/noctalia/community-palettes/Oxocarbon.json"
+    },
+    {
+      "source": ".local/state/noctalia/plugins/materialized/official/notes",
+      "destination": "home/.local/share/noctalia/plugins/notes"
+    },
+    {
+      "source": ".config/waybar",
+      "destination": "legacy/home/.config/waybar"
+    },
+    {
+      "source": ".config/swaync",
+      "destination": "legacy/home/.config/swaync"
+    },
+    {
+      "source": ".config/swayosd",
+      "destination": "legacy/home/.config/swayosd"
+    },
+    {
+      "source": ".config/swaylock",
+      "destination": "legacy/home/.config/swaylock"
+    },
+    {
+      "source": ".config/swayidle",
+      "destination": "legacy/home/.config/swayidle"
+    },
+    {
+      "source": ".config/mako",
+      "destination": "legacy/home/.config/mako"
+    },
+    {
+      "source": ".config/systemd/user/niri-battery.service",
+      "destination": "legacy/home/.config/systemd/user/niri-battery.service"
+    },
+    {
+      "source": ".config/systemd/user/niri-clipboard.service",
+      "destination": "legacy/home/.config/systemd/user/niri-clipboard.service"
+    },
+    {
+      "source": ".config/systemd/user/niri-idle.service",
+      "destination": "legacy/home/.config/systemd/user/niri-idle.service"
+    },
+    {
+      "source": ".config/systemd/user/niri-osd.service",
+      "destination": "legacy/home/.config/systemd/user/niri-osd.service"
+    },
+    {
+      "source": ".config/systemd/user/niri-polkit.service",
+      "destination": "legacy/home/.config/systemd/user/niri-polkit.service"
+    },
+    {
+      "source": ".config/systemd/user/niri-wallpaper-rotate.service",
+      "destination": "legacy/home/.config/systemd/user/niri-wallpaper-rotate.service"
+    },
+    {
+      "source": ".config/systemd/user/niri-wallpaper-rotate.timer",
+      "destination": "legacy/home/.config/systemd/user/niri-wallpaper-rotate.timer"
+    },
+    {
+      "source": ".config/systemd/user/niri-wallpaper.service",
+      "destination": "legacy/home/.config/systemd/user/niri-wallpaper.service"
+    },
+    {
+      "source": ".config/niri/monitor.kdl",
+      "destination": "examples/monitor-original.kdl"
+    },
+    {
+      "source": ".config/niri/README.md",
+      "destination": "docs/original-desktop-guide.md"
+    },
+    {
+      "source": ".local/share/fonts/mesloLGS_NF_*.ttf",
+      "destination": "home/.local/share/fonts/"
+    },
+    {
+      "source": ".local/bin/zellij",
+      "destination": "apps/zellij-0.46.0-linux-x86_64.gz"
+    }
+  ],
+  "excluded": [
+    "credentials and account profiles",
+    "clipboard and notification history",
+    "personal notes",
+    "plugin quote caches",
+    "runtime state except Noctalia GUI settings and selected palette",
+    "backup files and bytecode",
+    "OS package binaries and virtual environments; local Zellij executable is bundled separately"
+  ],
+  "changes": [
+    "Home-directory paths use @NIRI_HOME@ and are rendered on install.",
+    "Monitor config defaults to automatic discovery; original is in examples/.",
+    "Notes plugin code copied from materialized official plugin to local plugin directory.",
+    "Older desktop services and configs are archived in legacy/."
+  ]
+}

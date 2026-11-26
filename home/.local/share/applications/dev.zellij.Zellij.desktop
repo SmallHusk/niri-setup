@@ -1,0 +1,33 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Zellij
+GenericName=Terminal Workspace
+Comment=Manage Your Terminal Applications
+Exec=zellij terminal
+TryExec=zellij
+Icon=dev.zellij.Zellij
+Terminal=false
+StartupNotify=true
+StartupWMClass=dev.zellij.Zellij
+Categories=System;TerminalEmulator;
+Keywords=terminal;multiplexer;shell;workspace;
+X-TerminalArgExec=-e
+X-TerminalArgDir=--working-directory=
+X-TerminalArgHold=--hold
+X-ExecArg=-e
+Actions=inbox;sessions;new-window;
+X-Zellij-Installed=true
+X-Zellij-Fingerprint=6afd86fe25382c96bc78a2c2726460f3998d0b5daa6526ea58e3ca86e7c286b5
+
+[Desktop Action inbox]
+Name=Show Inbox
+Exec=zellij terminal --inbox
+
+[Desktop Action sessions]
+Name=Show Sessions
+Exec=zellij terminal --sessions
+
+[Desktop Action new-window]
+Name=New Window
+Exec=zellij terminal

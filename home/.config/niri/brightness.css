@@ -1,0 +1,30 @@
+window.brightness-window { background: transparent; }
+.brightness-panel {
+  background: rgba(53, 46, 41, 0.96);
+  color: #e8dfd1;
+  border: 1px solid #65594e;
+  border-radius: 16px;
+  padding: 18px;
+  font-family: "Adwaita Sans";
+  font-size: 13px;
+}
+.brightness-panel label { color: #e8dfd1; }
+.brightness-panel .title { font-size: 18px; font-weight: 700; }
+.brightness-panel .muted { color: #d4b477; font-size: 11px; }
+.brightness-panel button {
+  background: #403831;
+  color: #e8dfd1;
+  border: 1px solid #65594e;
+  border-radius: 8px;
+  box-shadow: none;
+  padding: 6px;
+}
+.brightness-panel button:hover { background: #3f4938; border-color: #b7c99a; }
+.brightness-panel scale trough { background: #65594e; min-height: 6px; border-radius: 8px; }
+.brightness-panel scale highlight {
+  background: #71865b;
+  border: 1px solid #65594e;
+  box-shadow: none;
+  border-radius: 8px;
+}
+.brightness-panel scale slider { background: #e8dfd1; min-width: 16px; min-height: 16px; border-radius: 50%; }
