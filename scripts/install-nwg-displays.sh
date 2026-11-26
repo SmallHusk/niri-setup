@@ -6,6 +6,7 @@ bin_dir="$HOME/.local/bin"
 if [[ ${1:-} != --apply ]]; then
     printf 'Would create a Python venv in %s and install nwg-displays 0.5.0.\n' "$venv_dir"
     printf 'Fedora prerequisites: python3 python3-pip python3-gobject gtk3 python3-cairo\n'
+    printf 'Arch prerequisites: python python-pip python-gobject gtk3 python-cairo\n'
     printf 'Run with --apply to download from PyPI and install the launcher.\n'
     exit 0
 fi

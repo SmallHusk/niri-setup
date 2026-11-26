@@ -13,7 +13,7 @@ enabled plugins are included.
 - The existing **Zellij 0.46.0 Linux x86_64 app**, compressed in `apps/`.
 - The wallpaper, MesloLGS NF fonts, Warm Sage GTK theme, icons and app launchers.
 - Niri systemd user target and services, plus the Blueman theme override.
-- Fedora package lists, installed versions, Flatpak apps, and a nwg-displays installer.
+- Arch and Fedora package installers, installed versions, Flatpak apps, and a nwg-displays installer.
 - Previous Waybar, swaync, SwayOSD, swaylock, swayidle and mako configs in `legacy/`.
 
 `home/` mirrors paths under your home directory. `install.py` renders
@@ -22,19 +22,16 @@ It installs the current Noctalia desktop; `legacy/` is an archive.
 
 ## Install on another computer
 
-The package installer targets Fedora, using the package names installed on the
-original machine. Other distributions need equivalent packages and a Noctalia
-version supporting these configs and plugin APIs 24/26. Package manifests record
-versions; Fedora installs the versions available in the destination's repositories.
+`install.py` detects the OS through `/etc/os-release` and calls
+`scripts/install-packages-arch.sh` on Arch or `scripts/install-packages-fedora.sh`
+on Fedora. Derivatives declaring `arch` or `fedora` in `ID_LIKE` use that family's
+installer. Packages are installed before configuration files are changed; if the
+package command fails, configuration installation stops.
 
 ```bash
 cd niri-setup
 
-# Preview, then install the desktop dependencies on Fedora.
-bash scripts/install-packages-fedora.sh
-bash scripts/install-packages-fedora.sh --apply
-
-# Preview, then install configs and the matching Zellij app with backups.
+# Preview, then install dependencies, configs and Zellij with backups.
 python3 install.py --with-zellij --enable-services
 python3 install.py --with-zellij --enable-services --apply
 
@@ -43,6 +40,25 @@ fc-cache -f "$HOME/.local/share/fonts"
 gtk-update-icon-cache --force --ignore-theme-index "$HOME/.local/share/icons/hicolor"
 update-desktop-database "$HOME/.local/share/applications"
 ```
+
+On Arch, the package step uses `pacman -Syu --needed --noconfirm`: it performs a
+full system update and skips reinstalling packages already at the current version.
+On Fedora, it uses `dnf install --assumeyes`. The manifests select package names;
+the destination's repositories provide the versions. Arch's Noctalia dependency
+requires v5.4.1 or newer for the bundled settings and plugins.
+
+For config-only updates, or after installing dependencies yourself:
+
+```bash
+python3 install.py --skip-packages --with-zellij --enable-services --apply
+```
+
+Other distributions must install equivalent dependencies and use
+`--skip-packages`. When using `--home` to install into a separate directory, also
+pass `--skip-packages` so that staging configs cannot install system packages.
+To install only packages, run either distro script directly, with `--apply` to
+perform the installation or without it to preview. Package installation requires
+sudo; run `install.py` as your normal user.
 
 Then log out and choose **Niri** at the login screen. The installer enables
 `niri-desktop.target` for future Niri sessions without starting it immediately.
@@ -95,13 +111,16 @@ Desktop applications supplied by the OS are recorded as install manifests:
 | File | Purpose |
 | --- | --- |
 | `packages/fedora.txt` | Dependencies for the current desktop and helper scripts |
+| `packages/arch.txt` | Equivalent Arch dependencies, including Noctalia v5 |
 | `packages/desktop-versions.tsv` | Versions captured on the original machine |
 | `packages/rpm-apps.txt` | All RPM packages owning installed desktop launchers |
 | `packages/flatpak-apps.tsv` | Installed Flatpak application IDs and remotes |
 | `packages/all-rpms.tsv` | Complete original RPM inventory for reference |
 | `packages/local-apps.json` | Local app versions and bundled Zellij checksum |
 
-The app lists include unrelated everyday apps, so restore these optionally.
+The RPM inventory comes from the original Fedora machine and is for Fedora only;
+it is not passed to pacman on Arch. The app lists include unrelated everyday apps,
+so restore these optionally.
 Configure the matching vendor repositories or Flatpak remotes first.
 For example, once those sources exist:
 
@@ -116,7 +135,7 @@ tail -n +2 packages/flatpak-apps.tsv |
 Application account profiles, credentials, sessions and development environments
 are excluded. Local developer-tool wrappers (such as Codex and Claude), IDEs,
 and their account data must be installed separately. The desktop itself uses
-Nautilus, Firefox and Alacritty, supplied by the core Fedora package list.
+Nautilus, Firefox and Alacritty, supplied by both core package lists.
 
 ## Backups and restore
 

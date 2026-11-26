@@ -16,6 +16,17 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 
 
+def package_installer():
+    """Select package names/manager from os-release, including distro ancestry."""
+    release = platform.freedesktop_os_release()
+    candidates = [release.get('ID', ''), *release.get('ID_LIKE', '').split()]
+    for distro in candidates:
+        if distro in ('arch', 'fedora'):
+            return ROOT / 'scripts' / f'install-packages-{distro}.sh'
+    name = release.get('PRETTY_NAME', release.get('ID', 'unknown OS'))
+    raise ValueError(f'No package installer for {name}. Install dependencies manually and use --skip-packages.')
+
+
 def render(source, home, output, battery, backlight):
     data = source.read_bytes()
     try:
@@ -87,6 +98,7 @@ def main():
     parser.add_argument('--original-monitors', action='store_true', help='Use the captured laptop + DP-2 layout')
     parser.add_argument('--with-zellij', action='store_true', help='Install the bundled Linux x86_64 Zellij build')
     parser.add_argument('--enable-services', action='store_true', help='Enable desktop target for future Niri sessions')
+    parser.add_argument('--skip-packages', action='store_true', help='Only install configs; skip OS detection and package installation')
     parser.add_argument('--restore', type=Path, metavar='BACKUP', help='Preview/restore a previous backup')
     args = parser.parse_args()
     if args.restore:
@@ -100,6 +112,14 @@ def main():
             parser.error('Device names must contain only letters, numbers, _, ., :, or -')
     if args.enable_services and home != Path.home().resolve():
         parser.error('--enable-services is only available for your actual home directory')
+    if args.apply and not args.skip_packages and home != Path.home().resolve():
+        parser.error('Use --skip-packages when installing into another home directory')
+    installer = None
+    if not args.skip_packages:
+        try:
+            installer = package_installer()
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
     plans = []
     for source in sorted((ROOT / 'home').rglob('*')):
         if source.is_symlink():
@@ -138,6 +158,16 @@ def main():
     print(f'{len(plans)} files would change in {home}')
     for relative, destination, _, _ in plans:
         print(('REPLACE ' if destination.exists() or destination.is_symlink() else 'CREATE  ') + str(relative))
+    if installer:
+        print(f'Package installer: {installer.name}', flush=True)
+        command = ['bash', str(installer)]
+        if args.apply:
+            command.append('--apply')
+        # Install dependencies before modifying configs; propagate failures.
+        try:
+            subprocess.run(command, check=True)
+        except (OSError, subprocess.CalledProcessError) as error:
+            parser.exit(1, f'Package installer failed; configuration files were not changed: {error}\n')
     if not args.apply:
         print('Preview only. Add --apply to install with a backup.')
         if args.enable_services:
