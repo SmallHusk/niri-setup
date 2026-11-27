@@ -19,3 +19,11 @@ No configs were installed into the live user home and no running services were
 changed. Package installation on a second machine, graphical behavior on different
 hardware, and downloads from the destination's repositories remain to be checked
 on that machine.
+
+Arch installer support was checked with ShellCheck and ten automated tests
+(`python3 -m unittest discover -s tests -v`). The tests cover Arch/Fedora and
+derivative detection, unsupported operating systems, package previews, package
+installation before config writes, failure handling, config-only installation,
+alternate home directories, restore behavior, and exact pacman arguments. They
+use temporary homes and a simulated sudo command; actual Arch package installation
+and graphical behavior have not been tested on an Arch machine.

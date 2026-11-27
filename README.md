@@ -208,3 +208,21 @@ in `docs/original-desktop-guide.md`; its old backup paths and some package notes
 refer to the original machine. Using that stack requires its removed packages,
 an updated desktop target and bindings, and disabling Noctalia's overlapping
 services. It is preserved for reference rather than offered as a second default.
+
+## Installer checks
+
+```bash
+python3 -m unittest discover -s tests -v
+shellcheck scripts/*.sh
+```
+
+Tests exercise OS detection, previews, package-install failures, and config-only
+installation using temporary directories and a simulated package manager. They
+do not install or update system packages. See `docs/validation.md` for the
+configuration checks and the limits of local verification.
+
+Arch package names and flags were checked against the official
+[Noctalia package](https://archlinux.org/packages/extra/x86_64/noctalia/),
+[Python GTK bindings](https://archlinux.org/packages/extra/x86_64/python-gobject/),
+[GTK layer-shell package](https://archlinux.org/packages/extra/x86_64/gtk4-layer-shell/),
+and [pacman manual](https://man.archlinux.org/man/pacman.8.en).
